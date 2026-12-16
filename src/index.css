@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  --font-sans: var(--font-mono);
+
+  --color-page: #1e1e1e;
+  --color-panel: #242424;
+  --color-line: #3a3a3a;
+  --color-fg: #d6d6d6;
+  --color-muted: #a3a3a3;
+  --color-dim: #787878;
+  --color-link: #e07a5f;
+  --color-link-hover: #f09a80;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-page);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-link);
+    color: var(--color-page);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .link:hover {
+    color: var(--color-link-hover);
+  }
+}
