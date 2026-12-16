@@ -89,9 +89,24 @@ public/
   images/projects/     # Project preview images
 ```
 
-## Deployment (Render Static Site)
+## Deployment
 
-Either connect the repository as a **Static Site** and use:
+### GitHub Pages
+
+This repo includes `.github/workflows/deploy.yml`, which builds the site and
+publishes `dist/` to GitHub Pages on every push to `main`.
+
+- **Live URL:** `https://loevvii.github.io/portfoliosite/`
+- **First-time setup:** push to `main`, then make sure **Settings → Pages → Source**
+  is set to **GitHub Actions** (the workflow also attempts to enable it).
+- Vite's base path is set to `/portfoliosite/` automatically when building in
+  GitHub Actions (see `vite.config.ts`). If you rename the repository, update
+  that base path to match the new name.
+
+### Render Static Site
+
+To deploy as a Render Static Site instead, connect the repository as a Static
+Site and use:
 
 - **Build command:** `npm install && npm run build`
 - **Publish directory:** `dist`

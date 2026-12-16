@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { assetUrl } from '../lib/asset'
 
 interface PreviewImageProps {
   src: string
@@ -13,8 +14,9 @@ interface PreviewImageProps {
  */
 export function PreviewImage({ src, alt, name, className = '' }: PreviewImageProps) {
   const [failed, setFailed] = useState(false)
+  const resolvedSrc = assetUrl(src)
 
-  if (!src.trim() || failed) {
+  if (!resolvedSrc || failed) {
     return (
       <div
         role="img"
@@ -28,7 +30,7 @@ export function PreviewImage({ src, alt, name, className = '' }: PreviewImagePro
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading="lazy"
       decoding="async"

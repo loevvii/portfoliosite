@@ -1,5 +1,6 @@
 import { SkillList } from './SkillList'
 import { SocialLinks } from './SocialLinks'
+import { assetUrl } from '../lib/asset'
 import type { Profile } from '../data/profile'
 
 interface ProfilePanelProps {
@@ -7,7 +8,8 @@ interface ProfilePanelProps {
 }
 
 export function ProfilePanel({ profile }: ProfilePanelProps) {
-  const hasAvatar = Boolean(profile.avatarUrl.trim())
+  const avatarSrc = assetUrl(profile.avatarUrl)
+  const hasAvatar = Boolean(avatarSrc)
 
   return (
     <aside className="flex flex-col border-b border-dashed border-line lg:h-dvh lg:w-[33%] lg:max-w-[460px] lg:min-w-[320px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0">
@@ -15,7 +17,7 @@ export function ProfilePanel({ profile }: ProfilePanelProps) {
         <div className="flex items-center gap-3">
           {hasAvatar && (
             <img
-              src={profile.avatarUrl}
+              src={avatarSrc}
               alt={`${profile.name} portrait`}
               className="h-14 w-14 shrink-0 border border-line object-cover"
             />
